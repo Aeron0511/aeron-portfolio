@@ -68,11 +68,7 @@ export function CarouselCard({ c, i = 0 }: { c: Carousel; i?: number }) {
         <IgFrame code={c.code} kind="p" title={c.title} />
       ) : (
         <button className="n2-cover post" onClick={() => setOpen(true)} aria-label={`查看貼文：${c.title}`}>
-          {c.format === '單張' ? (
-            <span className="n2-quote" aria-hidden="true"><span>{c.title}</span><small>@_aero.n</small></span>
-          ) : (
-            <span className="n2-thumb" style={cThumb(c.code)} aria-hidden="true" />
-          )}
+          <span className="n2-thumb" style={cThumb(c.code)} aria-hidden="true" />
           <span className="n2-prank">{c.format} · #{c.rank}</span>
         </button>
       )}

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import THUMB_SIZE from './thumbs.json'
+import PTHUMB_SIZE from './pthumbs.json'
 import reelsUrl from '@/assets/reels.jpg'
 import postsUrl from '@/assets/posts.jpg'
 // 資料來源：Instagram 官方 insights（@_aero.n，2026-12-20 讀取，lifetime 累計）與公開頁面數據（客戶帳號，2026-12-20 讀取）
@@ -2079,7 +2080,15 @@ export const vThumb = (code: string) => {
   const wide = h / w < 1.2
   return { backgroundImage: `url(${url})`, backgroundSize: wide ? 'contain' : 'cover', backgroundPosition: 'center', ['--img' as any]: `url(${url})`, ['--size' as any]: wide ? 'contain' : 'cover', ['--blur' as any]: wide ? 1 : 0 } as CSSProperties
 }
+/** 貼文首圖：每篇一張（原圖比例）；接近正方形的文字圖完整顯示在黑底上 */
+const PTHUMBS = import.meta.glob('../assets/pthumbs/*.jpg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
 export const cThumb = (code: string) => {
-  const i = CAROUSELS.findIndex((c) => c.code === code)
-  return { backgroundImage: `url(${POST_SPRITE})`, backgroundSize: '500% 400%', backgroundPosition: `${(i % 5) * 25}% ${(Math.floor(i / 5) * 100) / 3}%` }
+  const url = PTHUMBS[`../assets/pthumbs/${code}.jpg`]
+  if (!url) {
+    const i = CAROUSELS.findIndex((c) => c.code === code)
+    return { backgroundImage: `url(${POST_SPRITE})`, backgroundSize: '500% 400%', backgroundPosition: `${(i % 5) * 25}% ${(Math.floor(i / 5) * 100) / 3}%` }
+  }
+  const [w, h] = (PTHUMB_SIZE as Record<string, number[]>)[code] || [4, 5]
+  const square = h / w < 1.15
+  return { backgroundImage: `url(${url})`, backgroundSize: square ? 'contain' : 'cover', backgroundPosition: 'center', backgroundColor: '#000' } as CSSProperties
 }
