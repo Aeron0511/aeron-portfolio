@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+import THUMB_SIZE from './thumbs.json'
 import reelsUrl from '@/assets/reels.jpg'
 import postsUrl from '@/assets/posts.jpg'
 // 資料來源：Instagram 官方 insights（@_aero.n，2026-12-20 讀取，lifetime 累計）與公開頁面數據（客戶帳號，2026-12-20 讀取）
@@ -2065,9 +2067,17 @@ export const wan = (n: number) => (n >= 10000 ? `${(n / 10000).toFixed(n >= 1000
 const REEL_SPRITE = reelsUrl
 const POST_SPRITE = postsUrl
 /** IG 封面縮圖（一張拼圖，用 background-position 取格子） */
+/** 影片封面：每支一張（已去掉 IG 播放鍵、裁掉黑邊）；橫式畫面完整顯示，後面墊一層模糊放大的同一張 */
+const THUMBS = import.meta.glob('../assets/thumbs/*.jpg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>
 export const vThumb = (code: string) => {
-  const i = VIDEOS.findIndex((v) => v.code === code)
-  return { backgroundImage: `url(${REEL_SPRITE})`, backgroundSize: '500% 500%', backgroundPosition: `${(i % 5) * 25}% ${Math.floor(i / 5) * 25}%` }
+  const url = THUMBS[`../assets/thumbs/${code}.jpg`]
+  if (!url) {
+    const i = VIDEOS.findIndex((v) => v.code === code)
+    return { backgroundImage: `url(${REEL_SPRITE})`, backgroundSize: '500% 500%', backgroundPosition: `${(i % 5) * 25}% ${Math.floor(i / 5) * 25}%` }
+  }
+  const [w, h] = (THUMB_SIZE as Record<string, number[]>)[code] || [9, 16]
+  const wide = h / w < 1.2
+  return { backgroundImage: `url(${url})`, backgroundSize: wide ? 'contain' : 'cover', backgroundPosition: 'center', ['--img' as any]: `url(${url})`, ['--size' as any]: wide ? 'contain' : 'cover', ['--blur' as any]: wide ? 1 : 0 } as CSSProperties
 }
 export const cThumb = (code: string) => {
   const i = CAROUSELS.findIndex((c) => c.code === code)

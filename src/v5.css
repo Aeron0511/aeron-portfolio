@@ -308,11 +308,18 @@
 
 /* 影片封面保持 9:16 原比例（裁切置中，不拉伸） */
 .v5 .n2-cover:not(.post) { container-type: inline-size; }
-.v5 .n2-cover:not(.post) .n2-thumb { inset: auto 0 auto 0; top: calc(50% - 100cqw * 8 / 9); height: calc(100cqw * 16 / 9); }
-.v5 .n2-cover:not(.post) .n2-thumb::after { display: none; }
+.v5 .n2-cover:not(.post) .n2-thumb { inset: 0; isolation: isolate; }
+.v5 .n2-cover:not(.post) .n2-thumb::after { content: ''; position: absolute; inset: -20px; z-index: -1; background: var(--img) center / cover no-repeat; filter: blur(22px) brightness(0.55) saturate(1.2); opacity: var(--blur, 0); }
 .v5 .n2-cover:not(.post)::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, hsl(var(--v3-ink) / 0.35) 0%, transparent 30%, hsl(var(--v3-ink) / 0.94) 100%); }
 .v5-b.top { container-type: inline-size; }
-.v5-topimg { inset: auto 0 auto 0; top: calc(35% - 100cqw * 8 / 9); height: calc(100cqw * 16 / 9); }
+.v5-topimg { isolation: isolate; background-position: center 35% !important; }
+.v5-topimg::after { content: ''; position: absolute; inset: -20px; z-index: -1; background: var(--img) center / cover no-repeat; filter: blur(22px) brightness(0.55); opacity: var(--blur, 0); }
+.v5-wcol i { background-size: cover !important; background-position: center !important; }
 .v5 .n2-cover:not(.post) { aspect-ratio: 3 / 4; }
 .v5 .n2-cover:not(.post)::before { z-index: 1; }
 .v5 .n2-cover:not(.post) > *:not(.n2-thumb) { z-index: 2; }
+
+/* 封面圖層：清楚的圖在上（::before），橫式畫面後面墊模糊放大（::after） */
+.v5 .n2-cover:not(.post) .n2-thumb, .v5-topimg { background-image: none !important; }
+.v5 .n2-cover:not(.post) .n2-thumb::before, .v5-topimg::before { content: ''; position: absolute; inset: 0; z-index: 0; background: var(--img) center / var(--size, cover) no-repeat; }
+.v5-topimg::before { background-position: center 35%; }
