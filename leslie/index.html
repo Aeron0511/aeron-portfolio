@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leslie｜影片剪輯作品集</title>
+<meta name="description" content="品牌廣告、產品實測與社群短影音剪輯。把隨手拍的零散片段，剪成故事。">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leslie｜影片剪輯作品集">
+<meta property="og:description" content="把隨手拍的零散片段，剪成故事。">
+<meta property="og:url" content="https://aeron0511.github.io/aeron-portfolio/leslie/">
+<meta property="og:image" content="https://aeron0511.github.io/aeron-portfolio/leslie/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M9 6h7v1.500h-2v16h6q3 0 3.500-5h1V26H9v-1.500h2v-17H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bodoni;src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:TC;src:url(fonts/tc-light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:TC;src:url(fonts/tc-black.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{color-scheme:dark;--ink:#fff;--soft:#b4b4b4;--rule:#333;--m:clamp(20px,4vw,64px);--g:clamp(10px,1.4vw,22px);--gap:clamp(88px,13vw,200px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;background:#000}
+body{background:#000;color:var(--ink);font:300 17px/1.9 TC,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+h2,h3,.lead{font-weight:900;line-height:1.3;text-wrap:balance}
+img{display:block;width:100%;height:auto}
+
+.cover{position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px var(--m);font-size:15px}
+.bar nav{display:flex;gap:clamp(16px,2.500vw,36px)}
+.bar a{text-decoration:none;padding:6px 0}.bar a:hover{text-decoration:underline}
+h1{position:relative;z-index:2;pointer-events:none;font:500 34vw/.74 Bodoni,Didot,serif;letter-spacing:-.035em;text-align:center;white-space:nowrap;padding-top:.05em}
+.reel{--h:min(50vw,82svh);--w:max(100vw,calc(var(--h)*1.7778));display:block;position:relative;width:100%;height:var(--h);margin-top:-11vw;overflow:hidden}
+.reel i{position:absolute;top:50%;left:calc(50% - var(--w)/2 + var(--i)*var(--w)/9);width:calc(var(--w)/9 + 1px);height:calc(var(--w)*.5625);margin-top:calc(var(--w)*-.28125);background:url(img/cover.jpg) calc(var(--i)*var(--w)/-9) 0/var(--w) auto;transform:translateX(calc(var(--d,0)*var(--w)/9))}
+.reel.go i{transition:transform .9s cubic-bezier(.7,0,.15,1);transition-delay:calc(var(--i)*70ms);transform:none}
+.under{display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--g);padding:clamp(24px,3vw,44px) var(--m) 0}
+.under .lead{grid-column:1/8;font-size:clamp(32px,5vw,76px);line-height:1.22}
+.under p:last-child{grid-column:9/13;color:var(--soft);padding-top:.6em}
+
+main>section{padding:var(--gap) var(--m) 0}
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.about p{grid-column:5/11;font-size:clamp(18px,1.55vw,23px);line-height:2}
+.about p{text-wrap:pretty}.about p+p{margin-top:.6em}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-bottom:clamp(24px,3vw,44px)}
+h2{font-size:clamp(34px,5vw,76px);line-height:1.15}
+.head p{color:var(--soft)}
+.row{display:grid;gap:clamp(28px,3vw,44px) var(--g)}
+.row+.row,.row+.w,.w+.row,.ip+.row{margin-top:clamp(40px,5vw,80px)}
+.six{grid-template-columns:repeat(6,1fr)}.four{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:4fr 5fr 5fr;align-items:end}
+.shift{margin-left:calc((100% + var(--g))/6)}
+.ip{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,3vw,44px) var(--g)}
+.ip .in{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,2.500vw,36px) var(--g);align-content:space-between}
+.w{display:block;width:100%;align-self:start}.three .w{align-self:end}.ln{display:inline-block}
+.w .p{display:block;overflow:hidden;background:#111}
+.w img{filter:grayscale(1) contrast(1.06);transition:filter .35s}
+.w:hover img,.w:focus-visible img{filter:none}
+.w .t{display:block;font-weight:900;line-height:1.5;margin-top:12px;font-size:16px}
+.w .c{display:block;color:var(--soft);font-size:14px;line-height:1.6}
+.w.big .t{font-size:clamp(20px,2vw,30px)}
+.full{margin:0 calc(var(--m)*-1);width:calc(100% + var(--m)*2)}
+.full .t,.full .c{padding:0 var(--m)}
+
+details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px solid var(--rule)}
+summary{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;list-style:none;padding:14px 0;font-weight:900;font-size:clamp(19px,2vw,28px)}
+summary::-webkit-details-marker{display:none}
+summary:hover span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.n{font:400 1.1em/1 Bodoni,serif}
+details ul{list-style:none;padding:4px 0 28px;columns:3;column-gap:var(--g)}
+li{break-inside:avoid}li button{padding:7px 0;line-height:1.6;color:var(--soft);width:100%}li button:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+
+.fee{display:grid;grid-template-columns:repeat(12,1fr);gap:4px var(--g);align-items:baseline;border-top:1px solid var(--rule);padding:clamp(22px,2.600vw,38px) 0}
+.fee h3{grid-column:1/5;font-size:clamp(20px,1.9vw,28px)}
+.fee p{grid-column:5/9;color:var(--soft)}
+.fee strong{grid-column:9/13;text-align:right;font:500 clamp(42px,6vw,92px)/1 Bodoni,serif;letter-spacing:-.02em;white-space:nowrap}
+.fee strong small{font-size:.32em;letter-spacing:0;margin-right:.4em}
+.fee strong.zh{font:900 clamp(26px,3vw,44px)/1.2 TC,sans-serif;letter-spacing:0}
+.end{padding-bottom:clamp(48px,6vw,96px)!important}
+
+.end .links{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(24px,3vw,44px);font-size:clamp(18px,1.700vw,24px)}
+
+dialog{border:0;padding:0;margin:auto;background:#000;color:#fff;max-width:none;max-height:none;width:var(--dw)}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog header{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:10px 0;line-height:1.5}
+dialog header b{font-weight:900}dialog header button{flex:none;padding:8px 0}
+dialog iframe{display:block;width:100%;aspect-ratio:var(--r);border:0;background:#111}
+dialog p{font-size:14px;padding:10px 0;color:var(--soft)}
+
+@media(max-width:760px){
+.bar{font-size:14px}
+.reel{--h:62svh;margin-top:-10vw}
+.under{display:block}.under p:last-child{padding-top:1em}
+.about{display:block}
+.six,.shift{margin:0 calc(var(--m)*-1)!important;padding:0 var(--m);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--m);scrollbar-width:none}
+.row.shift{margin-top:44px!important}
+.six .w,.shift .w{flex:0 0 58vw;scroll-snap-align:start}
+.six::-webkit-scrollbar,.shift::-webkit-scrollbar{display:none}
+.four,.three{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.three .w:first-child{grid-column:1/3}
+.ip{grid-template-columns:1fr}.ip .in{grid-template-columns:1fr 1fr}
+details ul{columns:1}li button{padding:9px 0}
+.end h2{font-size:min(6.6vw,34px)}.fee{display:flex;flex-direction:column}.fee strong{text-align:left;margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="cover">
+<div class="bar"><span>影片剪輯作品集</span><nav><a href="#works">作品</a><a href="#fee">報價</a><a href="#contact">聯絡</a></nav></div>
+<h1>Leslie</h1>
+<button class="reel" data-v="1OxrFBP-gRqLl7FdtZX5Sg_6G6K5T94yV" data-r="1.7778" data-t="凱夢靈異事件" aria-label="播放封面作品：凱夢靈異事件"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></button>
+<div class="under"><p class="lead"><span class="ln">把隨手拍的零散片段，</span><span class="ln">剪成故事</span></p><p>封面作品：凱夢靈異事件，2D 特效廣告。點畫面播放。</p></div>
+</header>
+<main>
+<section class="about">
+<p>我曾任品牌影音部主管，目前從事短影音企劃與剪輯，有品牌廣告、產品實測與社群短影音的製作經驗。</p>
+<p>剪接時，我會先找出重點與轉折，再重排對話和鏡頭，逐句調整節奏，保留關鍵的停頓與反應，讓觀眾跟得上故事，笑點也有鋪陳。</p>
+</section>
+
+<section id="works">
+<div class="head"><h2>商業廣告</h2><p>情境短劇、產品實測、使用前後對比</p></div>
+<div class="row six"><button class="w " data-v="1mtZOEU2HHQbmQhfsPnGX5bsBQ8LF8WC7" data-r="0.5625" data-t="男人的苦，不分種族"><span class="p"><img src="img/78.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">男人的苦，不分種族</span><span class="c">旺德翻譯機</span></button><button class="w " data-v="13MM7dzm3uLlIAxUNPSCf2yKC7lOKsOkG" data-r="0.5625" data-t="一招教你消滅情敵"><span class="p"><img src="img/79.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">一招教你消滅情敵</span><span class="c">旺德翻譯機</span></button><button class="w " data-v="1LACTjRfl8tqBj_GaSOYyYZ0Pt7VlqkAB" data-r="0.5625" data-t="台美大戰，一觸即發"><span class="p"><img src="img/80.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">台美大戰，一觸即發</span><span class="c">旺德翻譯機</span></button><button class="w " data-v="1UXeGsb88F5XDzRjkx3R2_YWASwXpIu68" data-r="0.5625" data-t="男女友吵架，必勝大法"><span class="p"><img src="img/82.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">男女友吵架，必勝大法</span><span class="c">旺德翻譯機</span></button><button class="w " data-v="1hZDVMLqRCVow8ofXCAmNrwG2iKhRPdo9" data-r="0.5625" data-t="用它，外國交友秒配對"><span class="p"><img src="img/81.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">用它，外國交友秒配對</span><span class="c">旺德翻譯機</span></button><button class="w " data-v="1APYpfm8V4INNuQRua9wuVmfs0nRcEoo8" data-r="0.5625" data-t="破英文 vs 洋老闆"><span class="p"><img src="img/83.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">破英文 vs 洋老闆</span><span class="c">旺德翻譯機</span></button></div>
+<div class="row four"><button class="w " data-v="1I_-pb_n-2AUs6ilgyzeETAi0K5OMcoxj" data-r="0.5625" data-t="不想變太帥，千萬別抓這款髮型"><span class="p"><img src="img/76.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">不想變太帥，千萬別抓這款髮型</span><span class="c">凱夢</span></button><button class="w " data-v="1VGcvJExgP-Gu0ORCHjDjPcojNf0GNhEF" data-r="0.5625" data-t="從這樣變這樣，要花多少錢"><span class="p"><img src="img/69.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">從這樣變這樣，要花多少錢</span><span class="c">凱夢</span></button><button class="w " data-v="1_E26tlD24EExlJYF5bITAwsIgK-3ki54" data-r="0.5625" data-t="水光離子夾"><span class="p"><img src="img/61.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">水光離子夾</span><span class="c">凱夢</span></button><button class="w " data-v="16Py61JdxGomCL_8M1ieD6PjAqsTs2bN6" data-r="0.5625" data-t="雲朵棒體驗"><span class="p"><img src="img/72.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">雲朵棒體驗</span><span class="c">凱夢</span></button></div>
+<div class="row four shift"><button class="w " data-v="1yJI5y0jxmbMNo3fB0c6MilXsrDUlhJGF" data-r="0.5625" data-t="黃金蜆滴雞精｜男性備孕篇"><span class="p"><img src="img/86.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">黃金蜆滴雞精｜男性備孕篇</span><span class="c">芳茲滴雞精</span></button><button class="w " data-v="1euMLfhF5qL9-3P2mwkYhaBnS4wkjlIUp" data-r="0.5625" data-t="滴雞精禮盒｜烤肉忙翻篇"><span class="p"><img src="img/100.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">滴雞精禮盒｜烤肉忙翻篇</span><span class="c">芳茲滴雞精</span></button><button class="w " data-v="1b0jhTzz7SElxcNwwqCLfgdnRIEhZvTnX" data-r="0.5625" data-t="導演你還好嗎？"><span class="p"><img src="img/94.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">導演你還好嗎？</span><span class="c">芳茲滴雞精</span></button><button class="w " data-v="1Gms8aK15w-mjWf2-tD6F8GpWvNAjTcMo" data-r="0.5625" data-t="黃金蜆滴雞精｜社畜應酬篇"><span class="p"><img src="img/93.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">黃金蜆滴雞精｜社畜應酬篇</span><span class="c">芳茲滴雞精</span></button></div>
+</section>
+
+<section>
+<div class="head"><h2>個人 IP</h2><p>老闆、專家、店家親自出鏡的短影音</p></div>
+<div class="ip"><button class="w big" data-v="15sPw5XcfFeyyM8mvo2x2vAfpv3o9Qxqy" data-r="0.5625" data-t="一份鹹酥雞，你被賺走多少？"><span class="p"><img src="img/53.jpg" width="731" height="1300" loading="lazy" alt=""></span><span class="t">一份鹹酥雞，你被賺走多少？</span><span class="c">舞古賀</span></button><div class="in"><button class="w " data-v="1HBnqhaH77ck8Wv3uKYO9aRF8HNJqzF0f" data-r="0.5625" data-t="低成本打造 20 年老房的好賣相"><span class="p"><img src="img/43.jpg" width="720" height="1280" loading="lazy" alt=""></span><span class="t">低成本打造 20 年老房的好賣相</span><span class="c">房仲</span></button><button class="w " data-v="1J6_irsA5aYSquW6D97BQG8xX_o7YVgiK" data-r="0.5625" data-t="中島"><span class="p"><img src="img/49.jpg" width="720" height="1280" loading="lazy" alt=""></span><span class="t">中島</span><span class="c">繆思精工</span></button><button class="w " data-v="11fAfQQJODigjH95m6YzSBVZeBJo4Sqj-" data-r="0.5625" data-t="二次開幕"><span class="p"><img src="img/58.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">二次開幕</span><span class="c">謐嶼火鍋</span></button><button class="w " data-v="1HSXn1vQYKxe-hrNDOkpxZif87goeUsNa" data-r="0.5625" data-t="荔妃番茄的由來是宮鬥劇"><span class="p"><img src="img/29.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">荔妃番茄的由來是宮鬥劇</span><span class="c">又生農場</span></button><button class="w " data-v="1kxRYhsqgppIEPb_Fz7wj_o4Nsp0gwTQf" data-r="0.5625" data-t="當同事遇到奧客"><span class="p"><img src="img/34.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">當同事遇到奧客</span><span class="c">又生農場</span></button><button class="w " data-v="1mT3SD_3hU1AJ-rjgyWyYiqdu7ve1Gf71" data-r="0.5625" data-t="勞資專家 二"><span class="p"><img src="img/22.jpg" width="360" height="640" loading="lazy" alt=""></span><span class="t">勞資專家 二</span><span class="c">勞資顧問</span></button></div></div>
+</section>
+
+<section>
+<div class="head"><h2>形象片</h2><p>品牌與校系形象</p></div>
+<button class="w full" data-v="1qipvGv1qDds1Ve_plqHoVl75n2pWFZO3" data-r="1.7778" data-t="防曬海洋形象"><span class="p"><img src="img/118.jpg" width="1200" height="675" loading="lazy" alt=""></span><span class="t">防曬海洋形象</span><span class="c">形象片</span></button>
+<div class="row two"><button class="w " data-v="1qhgg3l6-aeC7Owsmx2Yc0PsLMpoGWDRL" data-r="1.7778" data-t="國際企業學系"><span class="p"><img src="img/119.jpg" width="1200" height="675" loading="lazy" alt=""></span><span class="t">國際企業學系</span><span class="c">形象片</span></button><button class="w " data-v="12mWj_Lo5yYZhkNzHN1TbBh6mA5okuWbS" data-r="1.7778" data-t="淡江資管系"><span class="p"><img src="img/121.jpg" width="640" height="360" loading="lazy" alt=""></span><span class="t">淡江資管系</span><span class="c">形象片</span></button></div>
+</section>
+
+<section>
+<div class="head"><h2>Podcast</h2><p>長影音節目剪輯</p></div>
+<div class="row two"><button class="w " data-v="1ALjSf9FnCn_2r4cies5Y0acMfoA78MP0" data-r="1.7778" data-t="如何有錢、豐盛又幽默的生活著"><span class="p"><img src="img/5.jpg" width="640" height="360" loading="lazy" alt=""></span><span class="t">如何有錢、豐盛又幽默的生活著</span><span class="c">Podcast</span></button><button class="w " data-v="15wvntHgrkcSvfN-bh2nPqIAYd5w7shCf" data-r="1.7778" data-t="答案出現之前，先躺在草地上休息吧"><span class="p"><img src="img/7.jpg" width="640" height="360" loading="lazy" alt=""></span><span class="t">答案出現之前，先躺在草地上休息吧</span><span class="c">Podcast</span></button></div>
+</section>
+
+<section>
+<div class="head"><h2>2D 特效</h2><p>產品動態與貼文短影音</p></div>
+<div class="row three"><button class="w " data-v="12jCEIwsHsC-DG8ZdErs4OlpqR69E4i5A" data-r="0.8000" data-t="冰封霜，全面封存"><span class="p"><img src="img/0.jpg" width="720" height="900" loading="lazy" alt=""></span><span class="t">冰封霜，全面封存</span><span class="c">凱夢</span></button><button class="w " data-v="1K5BZEOkw-7Cfd0-qsrbbP66Yc4UbftLJ" data-r="1.0000" data-t="雲朵棒貼文短影"><span class="p"><img src="img/2.jpg" width="720" height="720" loading="lazy" alt=""></span><span class="t">雲朵棒貼文短影</span><span class="c">凱夢</span></button><button class="w " data-v="1iM3jKd-o0UCZTJAVVKx1drl_x0SGokPX" data-r="1.0000" data-t="水光廣告"><span class="p"><img src="img/3.jpg" width="720" height="720" loading="lazy" alt=""></span><span class="t">水光廣告</span><span class="c">凱夢</span></button></div>
+</section>
+
+<section>
+<div class="head"><h2>全部作品</h2><p>共 122 支，點開分類直接播放</p></div>
+<details><summary><span>凱夢</span><span class="n">17</span></summary><ul><li><button data-v="1_E26tlD24EExlJYF5bITAwsIgK-3ki54" data-r="0.5625" data-t="水光離子夾">水光離子夾</button></li><li><button data-v="1JIdXVaNGhTU9AUsuLoeolZb40-gv62Oo" data-r="0.5625" data-t="棉花糖與離子夾">棉花糖與離子夾</button></li><li><button data-v="1yAaxW8DuyNafbtWQv5L3wyc4gIqvNVhV" data-r="0.5625" data-t="蛋捲波浪夾體驗">蛋捲波浪夾體驗</button></li><li><button data-v="1ZIaKJ_Z3YgUnj1xCSFj0h8n2xTtPNlTW" data-r="0.5625" data-t="沐浴與身體乳體驗">沐浴與身體乳體驗</button></li><li><button data-v="1x0RTSDS6ieQu45Oz3kRWtkOZNOMW-RIL" data-r="0.5625" data-t="水光夾可可蛋奶體驗">水光夾可可蛋奶體驗</button></li><li><button data-v="1sR0xSuLv6-57hD-AqR8Wu9tOGW45p_VR" data-r="0.8000" data-t="果酸一點靈">果酸一點靈</button></li><li><button data-v="1xigah1QSQo_ly26srxbqz3FoElGsiFxC" data-r="0.5625" data-t="防曬">防曬</button></li><li><button data-v="1exaIlNFzdOntbrGb53Vc4VbXMialZY1o" data-r="0.5625" data-t="蜂王乳">蜂王乳</button></li><li><button data-v="1VGcvJExgP-Gu0ORCHjDjPcojNf0GNhEF" data-r="0.5625" data-t="從這樣變這樣，要花多少錢">從這樣變這樣，要花多少錢</button></li><li><button data-v="14gBuw-NyV0tCuN0-TAtBJvL5veFo4aHO" data-r="0.5625" data-t="身體乳">身體乳</button></li><li><button data-v="1rbL4MPo9FEaYU1W9ZfuuCtMqmjFyePs5" data-r="0.5625" data-t="終於等到了，鬆弛感沐浴">終於等到了，鬆弛感沐浴</button></li><li><button data-v="16Py61JdxGomCL_8M1ieD6PjAqsTs2bN6" data-r="0.5625" data-t="雲朵棒體驗">雲朵棒體驗</button></li><li><button data-v="1r5MXiom-eEvp0Z98GNI6CvkTPmOE4TXS" data-r="0.5625" data-t="產品業配">產品業配</button></li><li><button data-v="1t5KrRN1OmLap_jeBdynM4xM6VXx8ZjO9" data-r="0.5625" data-t="蜂王乳使用前後對比">蜂王乳使用前後對比</button></li><li><button data-v="1HPvhOgFxWAIWnAsGdmLcJER5d3bLf_T3" data-r="0.5625" data-t="體驗小幫手">體驗小幫手</button></li><li><button data-v="1I_-pb_n-2AUs6ilgyzeETAi0K5OMcoxj" data-r="0.5625" data-t="不想變太帥，千萬別抓這款髮型">不想變太帥，千萬別抓這款髮型</button></li><li><button data-v="1A1BfLyWwRgrs07x3sgYcHKuAC2FPvZUZ" data-r="0.5625" data-t="KPLUS">KPLUS</button></li></ul></details><details><summary><span>芳茲滴雞精</span><span class="n">32</span></summary><ul><li><button data-v="107jW8oHc2jmYMSnXDzvZBPvcuf8a30GJ" data-r="0.5625" data-t="葉黃素｜全家大小守護">葉黃素｜全家大小守護</button></li><li><button data-v="1BTyRdOnLzzZJYLFu7I943poYfGbf2ytE" data-r="0.5625" data-t="黃金蜆滴雞精｜棒式 保證盡興">黃金蜆滴雞精｜棒式 保證盡興</button></li><li><button data-v="1yJI5y0jxmbMNo3fB0c6MilXsrDUlhJGF" data-r="0.5625" data-t="黃金蜆滴雞精｜男性備孕篇">黃金蜆滴雞精｜男性備孕篇</button></li><li><button data-v="1suK3L98DP7ozsoBvvj4orSCTRW4WrBHU" data-r="0.5625" data-t="葉黃素｜戶外活動者">葉黃素｜戶外活動者</button></li><li><button data-v="1Ertbu03uDARBU7ePKqsHNZLJBQ1WO734" data-r="0.5625" data-t="黃金蜆滴雞精｜同學熬夜備考篇">黃金蜆滴雞精｜同學熬夜備考篇</button></li><li><button data-v="13d3zO_t83ZK8jbD-MDKvLfqVet135yKa" data-r="0.5625" data-t="黃金蜆滴雞精｜員工加班篇">黃金蜆滴雞精｜員工加班篇</button></li><li><button data-v="1TNGaAOniQt3gHHtUSSQEICghoVSgRfzp" data-r="0.5625" data-t="滴魚精｜Energy16深蹲大挑戰">滴魚精｜Energy16深蹲大挑戰</button></li><li><button data-v="1zWX-JGBbYoh_NYYJlIa2BidDa8ao8bEY" data-r="0.5625" data-t="葉黃素｜銀髮族保健">葉黃素｜銀髮族保健</button></li><li><button data-v="1Mwu0GEjuJ26349BxQQM5nxKNswDwO-rI" data-r="0.5625" data-t="葉黃素｜暗處行車安全">葉黃素｜暗處行車安全</button></li><li><button data-v="1Gms8aK15w-mjWf2-tD6F8GpWvNAjTcMo" data-r="0.5625" data-t="黃金蜆滴雞精｜社畜應酬篇">黃金蜆滴雞精｜社畜應酬篇</button></li><li><button data-v="1b0jhTzz7SElxcNwwqCLfgdnRIEhZvTnX" data-r="0.5625" data-t="導演你還好嗎？">導演你還好嗎？</button></li><li><button data-v="12k1P6ta62T-iH4J8pySNIp581fK3PokL" data-r="0.5625" data-t="滴雞精｜探視孕婦篇">滴雞精｜探視孕婦篇</button></li><li><button data-v="1_6gMqiTBtttPq6u-eBJ7R80oWcvvvfpW" data-r="0.5625" data-t="滴雞精禮盒｜送禮篇">滴雞精禮盒｜送禮篇</button></li><li><button data-v="1E8UOXR2iRgNPsBzN5N7AvCVgkHc7VgBU" data-r="0.5625" data-t="滴雞精｜孕妻滋補篇">滴雞精｜孕妻滋補篇</button></li><li><button data-v="1_15_knv8a_0kN_O3MW5uFvF6rSBE18fO" data-r="0.5625" data-t="滴雞精禮盒｜嫦娥篇">滴雞精禮盒｜嫦娥篇</button></li><li><button data-v="1yMndpo_JFR97wWh-EAAx7enZS5F7mH2h" data-r="0.5625" data-t="滴雞精｜分身超人">滴雞精｜分身超人</button></li><li><button data-v="1euMLfhF5qL9-3P2mwkYhaBnS4wkjlIUp" data-r="0.5625" data-t="滴雞精禮盒｜烤肉忙翻篇">滴雞精禮盒｜烤肉忙翻篇</button></li><li><button data-v="1El05lQ1SYb73C1qdE8vFSekYxt0BNTfQ" data-r="0.5625" data-t="滴雞精｜邂逅">滴雞精｜邂逅</button></li><li><button data-v="1vvtwAZyyT4dHoiyvEppZ_9vBJ2fs0wlV" data-r="0.5625" data-t="滴雞精｜上班族疲累篇">滴雞精｜上班族疲累篇</button></li><li><button data-v="1sA6pwH-6keRlJNBLSXQn_-WgTNyrWOmu" data-r="0.5625" data-t="滴雞精｜孕期保養篇">滴雞精｜孕期保養篇</button></li><li><button data-v="1tyMHKx48OYnm6Z-p3OXBmrOzUxlnRswL" data-r="0.5625" data-t="雞魚饗宴｜母親節送媽媽">雞魚饗宴｜母親節送媽媽</button></li><li><button data-v="1Js1vf0fbd-SDei74q3lEUc2JTrDB9IFQ" data-r="0.5625" data-t="燕窩胜肽美妍飲｜送禮給長輩篇">燕窩胜肽美妍飲｜送禮給長輩篇</button></li><li><button data-v="1vHxJRjtOnXlQohVVLpxxFdKgxikf_eXh" data-r="0.5625" data-t="雞魚饗宴｜母親節，送老婆">雞魚饗宴｜母親節，送老婆</button></li><li><button data-v="1JS79MzX4I35Tun6DAqHvLDs0lAB2kxSU" data-r="0.5625" data-t="雞魚饗宴｜母親節，父女送禮給奶奶">雞魚饗宴｜母親節，父女送禮給奶奶</button></li><li><button data-v="1QJmuYQz-cmrd8LTF-BR5_Ye99uvVPwPp" data-r="0.5625" data-t="雞魚饗宴｜母親節父子送媽媽">雞魚饗宴｜母親節父子送媽媽</button></li><li><button data-v="1daHlVPCh4cWt3et6X0Jo6XHrJd6yjaDL" data-r="0.5625" data-t="雞魚饗宴｜業務拜訪長輩客戶">雞魚饗宴｜業務拜訪長輩客戶</button></li><li><button data-v="1Fvzsx5EfT5Qj-xr0bIQ3DnUs8gbbj0F0" data-r="0.5625" data-t="燕窩胜肽美妍飲｜運動女性篇">燕窩胜肽美妍飲｜運動女性篇</button></li><li><button data-v="1QTWP05lgotBiU-awjuOxdfxlhW9OD_sa" data-r="0.5625" data-t="燕窩胜肽美妍飲｜天然濾鏡篇">燕窩胜肽美妍飲｜天然濾鏡篇</button></li><li><button data-v="1fe62sAJHcLke9-GsWstTjYeqcwuFc6TB" data-r="0.5625" data-t="蔓越莓｜課業壓力私密保養">蔓越莓｜課業壓力私密保養</button></li><li><button data-v="1X9cHX77HzA02GJpe06q6RoV9dGDMv5D3" data-r="0.5625" data-t="雞魚饗宴禮盒｜送禮親友篇">雞魚饗宴禮盒｜送禮親友篇</button></li><li><button data-v="1XZ4SsLzSVssPVtCNxkGYL951Y348e6sl" data-r="0.5625" data-t="雞魚饗宴禮盒｜年節職場拜年篇">雞魚饗宴禮盒｜年節職場拜年篇</button></li><li><button data-v="1O_7bu56_7ba4k1W9fBj8dXaSaBSDmgGX" data-r="0.5625" data-t="雞魚饗宴禮盒｜餅滿為患">雞魚饗宴禮盒｜餅滿為患</button></li></ul></details><details><summary><span>旺德翻譯機</span><span class="n">6</span></summary><ul><li><button data-v="1mtZOEU2HHQbmQhfsPnGX5bsBQ8LF8WC7" data-r="0.5625" data-t="男人的苦，不分種族">男人的苦，不分種族</button></li><li><button data-v="13MM7dzm3uLlIAxUNPSCf2yKC7lOKsOkG" data-r="0.5625" data-t="一招教你消滅情敵">一招教你消滅情敵</button></li><li><button data-v="1LACTjRfl8tqBj_GaSOYyYZ0Pt7VlqkAB" data-r="0.5625" data-t="台美大戰，一觸即發">台美大戰，一觸即發</button></li><li><button data-v="1hZDVMLqRCVow8ofXCAmNrwG2iKhRPdo9" data-r="0.5625" data-t="用它，外國交友秒配對">用它，外國交友秒配對</button></li><li><button data-v="1UXeGsb88F5XDzRjkx3R2_YWASwXpIu68" data-r="0.5625" data-t="男女友吵架，必勝大法">男女友吵架，必勝大法</button></li><li><button data-v="1APYpfm8V4INNuQRua9wuVmfs0nRcEoo8" data-r="0.5625" data-t="破英文 vs 洋老闆">破英文 vs 洋老闆</button></li></ul></details><details><summary><span>又生農場</span><span class="n">17</span></summary><ul><li><button data-v="1yycDrATXACLJFYWQDZv29oZEfI4F3UsV" data-r="0.5625" data-t="美濃國小食農教育（下）">美濃國小食農教育（下）</button></li><li><button data-v="1uv5rHQy2d4NoBA3TiXNYuGa_PIS-yqs6" data-r="0.5625" data-t="我的番茄為什麼沒有餐巾紙">我的番茄為什麼沒有餐巾紙</button></li><li><button data-v="15ogDZKbGFY47Q2bhXR8ruSw441jFqBxB" data-r="0.5625" data-t="小而精的團隊">小而精的團隊</button></li><li><button data-v="1J2ygVCCHJ7tLQFEQZxMft0rIEiwis1p7" data-r="0.5625" data-t="美濃國小食農教育（上）">美濃國小食農教育（上）</button></li><li><button data-v="156xFpgHmoYYgmjSnt7-Ow4Uc9NXVWNew" data-r="0.5625" data-t="番茄品種觀摩會">番茄品種觀摩會</button></li><li><button data-v="1HSXn1vQYKxe-hrNDOkpxZif87goeUsNa" data-r="0.5625" data-t="荔妃番茄的由來是宮鬥劇">荔妃番茄的由來是宮鬥劇</button></li><li><button data-v="1q1FrOVMYG5uMMK6VSOSux-YEHab9Z4fb" data-r="0.5625" data-t="側芽">側芽</button></li><li><button data-v="1lXk-w9M1mDQiMVBoQD2HHzq13Y2eH0ou" data-r="0.5625" data-t="陳蜜香是誰">陳蜜香是誰</button></li><li><button data-v="1aLARFk5K9WV9NfLsejaNkyvrXhp3WOzm" data-r="0.5625" data-t="番茄採收後放多久最新鮮">番茄採收後放多久最新鮮</button></li><li><button data-v="1HjBO61LTIp1tGmG2h3epFfy-vRYwAM-q" data-r="0.5625" data-t="有鳥飛進園區怎麼辦">有鳥飛進園區怎麼辦</button></li><li><button data-v="1kxRYhsqgppIEPb_Fz7wj_o4Nsp0gwTQf" data-r="0.5625" data-t="當同事遇到奧客">當同事遇到奧客</button></li><li><button data-v="1UBfuwa17ZoB0vvt8RCDdWx-iAJU2UzG2" data-r="0.5625" data-t="番茄裡為什麼沒有餐巾紙">番茄裡為什麼沒有餐巾紙</button></li><li><button data-v="1YLC4vErbYeJYv0z_kBokxjqqKbR8Uosl" data-r="0.5625" data-t="番茄園倒塌">番茄園倒塌</button></li><li><button data-v="1q5ffnGD0z1DezGqowt38wBZuIk58mcRe" data-r="0.5625" data-t="番茄蒂頭到底留不留">番茄蒂頭到底留不留</button></li><li><button data-v="1E2VuM_08aw44FQewLXISZ57JI-mN4a51" data-r="0.5625" data-t="番茄裡竟然有撲克牌">番茄裡竟然有撲克牌</button></li><li><button data-v="1fKfZJoqebnnwdU83Wu8i64wEgbnYggWC" data-r="0.5625" data-t="試吃的番茄可以打包嗎">試吃的番茄可以打包嗎</button></li><li><button data-v="1byjgh0JEHKKCCa2tZKBEwl-i72dxPV1X" data-r="0.5625" data-t="買回家的番茄要冰嗎">買回家的番茄要冰嗎</button></li></ul></details><details><summary><span>形象片</span><span class="n">5</span></summary><ul><li><button data-v="1yEoCmTrLt1-cruKqEw_4mYDd2PDnZAJi" data-r="1.7778" data-t="KPLUS 快節奏形象">KPLUS 快節奏形象</button></li><li><button data-v="1qipvGv1qDds1Ve_plqHoVl75n2pWFZO3" data-r="1.7778" data-t="防曬海洋形象">防曬海洋形象</button></li><li><button data-v="1qhgg3l6-aeC7Owsmx2Yc0PsLMpoGWDRL" data-r="1.7778" data-t="國際企業學系">國際企業學系</button></li><li><button data-v="1am3Nfhkpy0-_-7sUqHBffE73BUKGhHS_" data-r="1.7778" data-t="淡江財金系">淡江財金系</button></li><li><button data-v="12mWj_Lo5yYZhkNzHN1TbBh6mA5okuWbS" data-r="1.7778" data-t="淡江資管系">淡江資管系</button></li></ul></details><details><summary><span>Podcast</span><span class="n">5</span></summary><ul><li><button data-v="1mNgM3rNkF4fvv4EcGWiLPX9kPeslFzyJ" data-r="1.7778" data-t="第四季 E10">第四季 E10</button></li><li><button data-v="1ALjSf9FnCn_2r4cies5Y0acMfoA78MP0" data-r="1.7778" data-t="如何有錢、豐盛又幽默的生活著">如何有錢、豐盛又幽默的生活著</button></li><li><button data-v="1jkSHGkGqLWOxqQM9EGivDiYomBi18gHY" data-r="1.7778" data-t="如果愛是一場賽局">如果愛是一場賽局</button></li><li><button data-v="15wvntHgrkcSvfN-bh2nPqIAYd5w7shCf" data-r="1.7778" data-t="答案出現之前，先躺在草地上休息吧">答案出現之前，先躺在草地上休息吧</button></li><li><button data-v="182obE9yWvFbrAE2Jh67DchWyhG8rMqPO" data-r="1.7778" data-t="把世界變成對我有利的世界">把世界變成對我有利的世界</button></li></ul></details><details><summary><span>2D 特效</span><span class="n">4</span></summary><ul><li><button data-v="12jCEIwsHsC-DG8ZdErs4OlpqR69E4i5A" data-r="0.8000" data-t="冰封霜，全面封存">冰封霜，全面封存</button></li><li><button data-v="1OxrFBP-gRqLl7FdtZX5Sg_6G6K5T94yV" data-r="1.7778" data-t="凱夢靈異事件">凱夢靈異事件</button></li><li><button data-v="1K5BZEOkw-7Cfd0-qsrbbP66Yc4UbftLJ" data-r="1.0000" data-t="雲朵棒貼文短影">雲朵棒貼文短影</button></li><li><button data-v="1iM3jKd-o0UCZTJAVVKx1drl_x0SGokPX" data-r="1.0000" data-t="水光廣告">水光廣告</button></li></ul></details><details><summary><span>直播切片</span><span class="n">1</span></summary><ul><li><button data-v="1_f03SBngRLPQ-j2tRIxNXAgrCHVq6Isa" data-r="0.5625" data-t="水光離子夾直播業配">水光離子夾直播業配</button></li></ul></details><details><summary><span>PPG外語</span><span class="n">6</span></summary><ul><li><button data-v="1dMiIcxlgW2URPrFEB119CLc2Hbjsxdbm" data-r="0.5625" data-t="學英文最簡單的方法：做中學英文">學英文最簡單的方法：做中學英文</button></li><li><button data-v="1NENCzm_pe6BWNaRGoEw27qnGF7l4_NW9" data-r="0.5625" data-t="Easter Event">Easter Event</button></li><li><button data-v="1uoRHWtaHSLhzmcHcp8-x27gv_kMcihJW" data-r="0.5625" data-t="農家小職人戶外體驗">農家小職人戶外體驗</button></li><li><button data-v="1ckWG73K48nPCtLFwpQdJC1VBE4jfeybb" data-r="0.5625" data-t="母親節的祝福">母親節的祝福</button></li><li><button data-v="1xwGO1LBbJ7bt8QrtNVh81SKTn20iUlV6" data-r="0.5625" data-t="每年的慣例，把愛送出去">每年的慣例，把愛送出去</button></li><li><button data-v="1Kh8HYL5PuiXxQ98pQ6zpwiypR9kroqLC" data-r="0.5625" data-t="三個方法，學英文原來很簡單">三個方法，學英文原來很簡單</button></li></ul></details><details><summary><span>二寶媽代購</span><span class="n">6</span></summary><ul><li><button data-v="1uJjbopzYEVDmHvN4dlqWsWXh0SWsqGpT" data-r="0.5625" data-t="使命必達，限量款是這樣來的">使命必達，限量款是這樣來的</button></li><li><button data-v="1cJRHhwRQiAm3hGWXJRtsO7oCeYvGErdS" data-r="0.5625" data-t="你一定聽過積雪草">你一定聽過積雪草</button></li><li><button data-v="1SVQkB9UCAzFDzromvP5hZQ8g_jlWpl0z" data-r="0.5625" data-t="寧願賠錢也不賣，這是我們的信念">寧願賠錢也不賣，這是我們的信念</button></li><li><button data-v="18MQ4HQX4B5d1BK6bPOwo5pDF-apdyk3L" data-r="0.5625" data-t="抹茶熱潮又回來了">抹茶熱潮又回來了</button></li><li><button data-v="1LEVwsy6CZbEa_411ITQTER7J0rBiKJ5n" data-r="0.5625" data-t="maxcut 小綠水">maxcut 小綠水</button></li><li><button data-v="19z9NJtRc0Joyq5TBhSDWXthnU0_tmR1Y" data-r="0.5625" data-t="入群享好禮">入群享好禮</button></li></ul></details><details><summary><span>謐嶼火鍋</span><span class="n">6</span></summary><ul><li><button data-v="1AiMHTGmWD6Rqun62daXpoRrS5g5Ubmv4" data-r="0.5625" data-t="潛意識成交法">潛意識成交法</button></li><li><button data-v="1yS83SoPeTXRDPBZAXH8apD0pHrVGSl0H" data-r="0.5625" data-t="玩翻自助吧，你想吃撒尿豬肉丸嗎">玩翻自助吧，你想吃撒尿豬肉丸嗎</button></li><li><button data-v="1hRCJyYTKzo1PDLchiMA_O132rdvlxar1" data-r="0.5625" data-t="這是我老闆，一個很不會當服務生的老闆">這是我老闆，一個很不會當服務生的老闆</button></li><li><button data-v="11fAfQQJODigjH95m6YzSBVZeBJo4Sqj-" data-r="0.5625" data-t="二次開幕">二次開幕</button></li><li><button data-v="1AQdstZPSev2bAvp2lfBDQHMFIJDYwrEO" data-r="0.5625" data-t="對不起，是我們錯了">對不起，是我們錯了</button></li><li><button data-v="16yhb7rDUTx6evf0H0dJdO05IwXFzC84r" data-r="0.5625" data-t="道歉文">道歉文</button></li></ul></details><details><summary><span>繆思精工</span><span class="n">4</span></summary><ul><li><button data-v="1J6_irsA5aYSquW6D97BQG8xX_o7YVgiK" data-r="0.5625" data-t="中島">中島</button></li><li><button data-v="1NwhgAvWm8cx-ejlDW9VfqD0mza57XjPZ" data-r="0.5625" data-t="客廳">客廳</button></li><li><button data-v="1y0GQrkf5XQNmFvti4aD4sdJ-7HIEVDFK" data-r="0.5625" data-t="浴室">浴室</button></li><li><button data-v="1ytIW53W2_E8tzCL2heFte-DUJQnpTH6t" data-r="0.5625" data-t="熱彎大板磚實測">熱彎大板磚實測</button></li></ul></details><details><summary><span>勞資顧問</span><span class="n">3</span></summary><ul><li><button data-v="1SPCd7fLFLADyebQm4w0lt9Im3VraUQTP" data-r="0.5625" data-t="勞資專家 一">勞資專家 一</button></li><li><button data-v="1mT3SD_3hU1AJ-rjgyWyYiqdu7ve1Gf71" data-r="0.5625" data-t="勞資專家 二">勞資專家 二</button></li><li><button data-v="10AOfeIXBrQmO17docmAcnlqR7F53__wM" data-r="0.5625" data-t="勞資專家 三">勞資專家 三</button></li></ul></details><details><summary><span>房仲</span><span class="n">3</span></summary><ul><li><button data-v="1HBnqhaH77ck8Wv3uKYO9aRF8HNJqzF0f" data-r="0.5625" data-t="低成本打造 20 年老房的好賣相">低成本打造 20 年老房的好賣相</button></li><li><button data-v="1kjibl_aTUHSQBGvfoLbMRcCQp8GtDlaW" data-r="0.5625" data-t="房子不整理就拿出來賣">房子不整理就拿出來賣</button></li><li><button data-v="1pd4ULtQ1a4doC2kFkEXiDCCLrF93Uocw" data-r="0.5625" data-t="富宇富御">富宇富御</button></li></ul></details><details><summary><span>浩瀚文教</span><span class="n">3</span></summary><ul><li><button data-v="1mTgsXYHl-_eCc1oJPO0adu7EwEQo8XNn" data-r="0.5625" data-t="拒絕無效補習">拒絕無效補習</button></li><li><button data-v="1kZKa6YvNMnO7QTu7V--BC3lqIHzObzTw" data-r="0.5625" data-t="浩瀚文教，陪你攻頂">浩瀚文教，陪你攻頂</button></li><li><button data-v="1o3Yp9C7eu-l-j1gHrRyhyPbXmznVs00p" data-r="0.5625" data-t="讓你從源頭贏過對手">讓你從源頭贏過對手</button></li></ul></details><details><summary><span>舞古賀</span><span class="n">2</span></summary><ul><li><button data-v="15sPw5XcfFeyyM8mvo2x2vAfpv3o9Qxqy" data-r="0.5625" data-t="一份鹹酥雞，你被賺走多少？">一份鹹酥雞，你被賺走多少？</button></li><li><button data-v="1Sc514ZS-V-VgmpyEDH_Grry0WryjKlcm" data-r="0.5625" data-t="引流品的祕密">引流品的祕密</button></li></ul></details><details><summary><span>啟文堂中醫</span><span class="n">1</span></summary><ul><li><button data-v="1Oi6ffVgJNhowLoLW68Jwre-FIK1mG8Zf" data-r="0.5625" data-t="中醫減肥與瘦瘦筆的差異">中醫減肥與瘦瘦筆的差異</button></li></ul></details><details><summary><span>廣輪實業</span><span class="n">1</span></summary><ul><li><button data-v="10deYspvZ5g2nkVO038N6Qco01Z66fi3Q" data-r="0.5625" data-t="AS9100 航太品質認證">AS9100 航太品質認證</button></li></ul></details>
+</section>
+
+<section id="fee">
+<div class="head"><h2>剪輯報價</h2><p>按支計價</p></div>
+<div class="fee"><h3>60 秒內短影音</h3><p>單支</p><strong><small>NT$</small>1,500</strong></div>
+<div class="fee"><h3>短影音包月</h3><p>每月 8 支，每支 NT$1,000</p><strong><small>NT$</small>8,000</strong></div>
+<div class="fee"><h3>長影音</h3><p>依原始素材量與成片長度報價</p><strong class="zh">單支報價</strong></div>
+</section>
+
+<section id="contact" class="end">
+<h2><span class="ln">可配合約定時程交件與修改，</span><span class="ln">期待長期配合</span></h2>
+<div class="links"><a href="https://www.threads.com/@leslie_h_55" target="_blank" rel="noopener">在 Threads 傳訊息</a><a href="https://drive.google.com/drive/folders/1j_12XtFv3Ni0vDsF5NR_mjFTUn26dhln" target="_blank" rel="noopener">開啟雲端作品集</a></div>
+</section>
+</main>
+<dialog aria-labelledby="dt"><header><b id="dt"></b><button>關閉</button></header><div id="fr"></div><p><a target="_blank" rel="noopener">影片沒出現？在雲端硬碟開啟</a></p></dialog>
+<script>
+(()=>{const r=document.querySelector('.reel'),s=[...r.children];
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+[4,-1,5,-1,4,-4,-3,-1,-3].forEach((d,k)=>s[k].style.setProperty('--d',d));
+const im=new Image;im.onload=im.onerror=()=>setTimeout(()=>r.classList.add('go'),700);im.src='img/cover.jpg'}
+const d=document.querySelector('dialog'),f=d.querySelector('#fr');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;
+const q=+b.dataset.r,w=Math.min(innerWidth-32,1200,(innerHeight-130)*q);
+d.style.setProperty('--dw',w+'px');d.style.setProperty('--r',q);
+d.querySelector('b').textContent=b.dataset.t;d.querySelector('p a').href='https://drive.google.com/file/d/'+b.dataset.v+'/view';
+const i=document.createElement('iframe');i.src='https://drive.google.com/file/d/'+b.dataset.v+'/preview';i.allow='autoplay; fullscreen';i.allowFullscreen=true;i.title=b.dataset.t;f.replaceChildren(i);d.showModal()});
+d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>f.replaceChildren()})();
+</script>
+</body></html>
