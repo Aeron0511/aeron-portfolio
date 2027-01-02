@@ -5,12 +5,14 @@ export const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,fine
 export const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const prep=t=>t.replace(/([\s\S])(?=([\s\S]))/gu,(m,a,b)=>/[，。、：；？！」）]/.test(b)||(/[\w,.@-]/.test(a)&&/[\w,.@-]/.test(b))?a:a+'\u200b');
 export function common(){
- // 導覽列：往下讀時收起，往上捲就回來（3D 場景裡固定顯示）
- {const h=$('header.top'),im=$('.im');let y=scrollY,acc=0;addEventListener('scroll',()=>{const n=scrollY,d=n-y;y=n;acc=Math.sign(d)===Math.sign(acc)?acc+d:d;const top=n<120||(im&&n<im.offsetTop+im.offsetHeight-innerHeight*.9&&document.documentElement.classList.contains('gl'));if(top||acc<-12)h.classList.remove('up');else if(acc>12)h.classList.add('up')},{passive:true})}
+ // 導覽列：往下讀時收起，往上捲就回來；首頁開場有自己的直排選單，先不顯示
+ {const h=$('header.top'),w=$('.win');let y=scrollY,acc=0;const set=()=>{const n=scrollY,d=n-y;y=n;acc=Math.sign(d)===Math.sign(acc)?acc+d:d;h.classList.toggle('at',n<60);if(w&&n<w.offsetTop+w.offsetHeight-innerHeight*1.2)h.classList.add('up');else if(n<120||acc<-12)h.classList.remove('up');else if(acc>12)h.classList.add('up')};if(h){set();addEventListener('scroll',set,{passive:true})}}
+ // 畫面上的影片：看得到才播，離開就停
+ {const io=new IntersectionObserver(a=>a.forEach(({target:v,isIntersecting:i})=>{if(i&&!reduced){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{rootMargin:'120px'});$$('video[data-v]').forEach(v=>io.observe(v))}
  // 磁吸按鈕
  if(fine&&!reduced)$$('.btn').forEach(b=>{const x=gsap.quickTo(b,'x',{duration:.5,ease:'power3'}),y=gsap.quickTo(b,'y',{duration:.5,ease:'power3'});
   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.22);y((e.clientY-r.top-r.height/2)*.3)});b.addEventListener('pointerleave',()=>{x(0);y(0)})});
- // 預約區：琥珀色從游標進入的那一側刷滿
+ // 方案列：橘色從游標進入的那一側刷滿
  $$('.pick').forEach(p=>{const f=$('.fill',p);const at=e=>{const r=p.getBoundingClientRect();return[(e.clientX-r.left)+'px',(e.clientY-r.top)+'px']};if(!fine)return;
   p.addEventListener('pointerenter',e=>{const[x,y]=at(e);f.style.setProperty('--x',x);f.style.setProperty('--y',y);f.offsetWidth;p.classList.add('on')});
   p.addEventListener('pointerleave',e=>{const[x,y]=at(e);f.style.setProperty('--x',x);f.style.setProperty('--y',y);p.classList.remove('on')})});
@@ -22,8 +24,10 @@ export function common(){
   $$('[data-light]').forEach(h=>SplitText.create(h,{type:'words,chars',prepareText:prep,wordDelimiter:'\u200b',onSplit:s=>gsap.fromTo(s.chars,{opacity:.2},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:h,start:'top 82%',end:'bottom 52%',scrub:.4}})}));
   // 圖片：由下往上掀開，裡面反向位移
   $$('[data-wipe]').forEach((w,i)=>{const m=$('img,video,canvas',w)||w.firstElementChild;gsap.from(w,{clipPath:'inset(100% 0% 0% 0%)',duration:1.2,ease:'io',delay:(+w.dataset.wipe||0)*.09,scrollTrigger:{trigger:w.parentNode,start:'top 84%',once:true}});if(m)gsap.fromTo(m,{scale:1.25},{scale:1,duration:1.6,ease:'out',delay:(+w.dataset.wipe||0)*.09,scrollTrigger:{trigger:w.parentNode,start:'top 84%',once:true}})});
-  // 細線：從左畫到右
-  $$('[data-rule]').forEach(l=>gsap.from(l,{'--r':0,duration:1.1,ease:'io',scrollTrigger:{trigger:l,start:'top 92%',once:true}}));
+  // 字形窗：進畫面時從小放大，像鏡頭推近
+  $$('.gm[data-z]').forEach(g=>gsap.fromTo(g,{scale:.82},{scale:1,ease:'none',scrollTrigger:{trigger:g,start:'top 98%',end:'center 55%',scrub:.5}}));
+  // 內頁開場：字形窗跟著捲動慢慢放大離開
+  $$('.h5 .gm').forEach(g=>{gsap.from(g,{scale:.9,duration:1.5,ease:'out'});gsap.to($('video',g),{scale:1.35,ease:'none',scrollTrigger:{trigger:g.parentNode,start:'top top',end:'bottom top',scrub:.4}})});
   ScrollTrigger.refresh();
  });
 }

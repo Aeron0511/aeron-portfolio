@@ -1,4 +1,4 @@
-import {common,person,gsap,Flip,$,$$,reduced} from './common.js';
+import {common,person,Flip,$,$$,reduced} from './common.js';
 common();
 // 剪輯示範：真的把背景、字卡、人物、字幕分層合成
 (()=>{const ed=$('.ed');if(!ed)return;const D=20,A=ed.dataset.assets;person($('.pp',ed),A+'person.mp4');
@@ -6,7 +6,7 @@ const pics=[[0,7,'口播'],[7,9.5,'素材'],[9.5,14.5,'口播'],[14.5,17,'素材
 const caps=[[0,2.4,'你只管把話講好'],[2.4,5,'剩下的 **交給系統**'],[5,7,'素材丟進來'],[7,9.5,'它先排 **分鏡**'],[9.5,12,'你沒點頭'],[12,14.5,'它 **不會開剪**'],[14.5,17,'剪完想改哪裡'],[17,20,'就 **點哪一格**']];
 const cards=[[2.4,5,'開剪'],[9.5,14.5,'點頭'],[17,20,'再改']];const snd=Array.from({length:70},(_,i)=>Math.abs(Math.sin(i*.6)*Math.cos(i*.23))*.85+.1);
 const lane=(k,a,c)=>{$('[data-l='+k+']',ed).innerHTML=a.map(s=>`<span class="sg" style="left:${s[0]/D*100}%;width:${(s[1]-s[0])/D*100}%;background:${c(s)}">${s[2].replace(/\*\*/g,'')}</span>`).join('')};
-lane('pic',pics,s=>s[2]==='素材'?'var(--c1)':'var(--c3)');lane('card',cards,()=>'var(--amber)');lane('cap',caps,s=>s[2].includes('**')?'#ffd58a':'var(--c5)');
+lane('pic',pics,s=>s[2]==='素材'?'var(--c1)':'var(--c3)');lane('card',cards,()=>'#fff');lane('cap',caps,s=>s[2].includes('**')?'#ff8a68':'var(--c5)');
 $('[data-l=snd]',ed).innerHTML=snd.map((h,i)=>`<i style="left:${i/70*100}%;height:${h*100}%"></i>`).join('');
 const on={bg:1,man:1,card:1,cap:1},st=$('.stage',ed),cap=$('.cap',ed),card=$('.card-t',ed),head=$('.head',ed),rg=$('.scrub',ed),time=$('.time',ed),pb=$('.play',ed),alts=$$('.alt',ed);let t=3,play=false,last=0,pk=-2;
 const at=(a,u)=>a.findIndex(s=>u>=s[0]&&u<s[1]),f=x=>'0:'+String(Math.floor(x)).padStart(2,'0');
@@ -30,5 +30,3 @@ const count=()=>$$('.n',cols).forEach((e,i)=>e.textContent=cs.filter(c=>c.s===i)
 function mv(j){const c=cs[j];if(c.s>2)return;const st=Flip.getState($$('.kc',cols));c.s++;paint(c);count();c.b.focus({preventScroll:true});say.textContent=`「${c.n}」已移到${S[c.s]}`;c.b.style.zIndex=5;Flip.from(st,{duration:reduced?0:.55,ease:'io',onComplete:()=>c.b.style.zIndex=''})}
 const reset=()=>{const st=Flip.getState($$('.kc',cols));init.forEach(([,s],j)=>{cs[j].s=s;paint(cs[j])});count();if(!reduced)Flip.from(st,{duration:.5,ease:'io',stagger:.03})};
 init.forEach(([,s],j)=>{cs[j].s=s;paint(cs[j])});count();$('.reset',kb).onclick=()=>{reset();say.textContent='看板已還原'}})();
-// 課程單元：一條軌道跟著捲動往下走
-if(!reduced&&$('.syl'))gsap.fromTo('.syl .rail i',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'.syl',start:'top 65%',end:'bottom 65%',scrub:.4}});
