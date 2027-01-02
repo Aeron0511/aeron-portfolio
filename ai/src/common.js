@@ -19,7 +19,7 @@ export function common(){
  if(reduced)return;
  document.fonts.ready.then(()=>{
   // 大標：逐字從遮罩裡升起
-  $$('[data-rise]').forEach(h=>SplitText.create(h,{type:'words,chars',mask:'chars',prepareText:prep,wordDelimiter:'\u200b',onSplit:s=>gsap.from(s.chars,{yPercent:108,duration:1,ease:'out',stagger:.028,scrollTrigger:{trigger:h,start:'top 86%',once:true}})}));
+  $$('[data-rise]').forEach(h=>SplitText.create(h,{type:'words,chars',mask:'chars',prepareText:prep,wordDelimiter:'\u200b',onSplit:s=>gsap.from(s.chars,{yPercent:108,duration:1,ease:'out',stagger:.028,onComplete:()=>s.revert(),scrollTrigger:{trigger:h,start:'top 86%',once:true}})}));
   // 內文：跟著捲動逐字點亮
   $$('[data-light]').forEach(h=>SplitText.create(h,{type:'words,chars',prepareText:prep,wordDelimiter:'\u200b',onSplit:s=>gsap.fromTo(s.chars,{opacity:.2},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:h,start:'top 82%',end:'bottom 52%',scrub:.4}})}));
   // 圖片：由下往上掀開，裡面反向位移
