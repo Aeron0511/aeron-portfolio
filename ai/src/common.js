@@ -21,7 +21,7 @@ export function common(){
   // 大標：逐字從遮罩裡升起
   $$('[data-rise]').forEach(h=>SplitText.create(h,{type:'words,chars',mask:'chars',prepareText:prep,wordDelimiter:'\u200b',onSplit:s=>gsap.from(s.chars,{yPercent:108,duration:1,ease:'out',stagger:.028,onComplete:()=>s.revert(),scrollTrigger:{trigger:h,start:'top 86%',once:true}})}));
   // 內文：跟著捲動逐字點亮
-  $$('[data-light]').forEach(h=>SplitText.create(h,{type:'words,chars',prepareText:prep,wordDelimiter:'\u200b',onSplit:s=>gsap.fromTo(s.chars,{opacity:.2},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:h,start:'top 82%',end:'bottom 52%',scrub:.4}})}));
+  $$('[data-light]').forEach(h=>SplitText.create(h,{type:'words,chars',prepareText:prep,wordDelimiter:'\u200b',onSplit:s=>gsap.fromTo(s.chars,{opacity:.2},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:h,start:'top 96%',end:'bottom 78%',scrub:.4}})}));
   // 圖片：由下往上掀開，裡面反向位移
   $$('[data-wipe]').forEach((w,i)=>{const m=$('img,video,canvas',w)||w.firstElementChild;gsap.from(w,{clipPath:'inset(100% 0% 0% 0%)',duration:1.2,ease:'io',delay:(+w.dataset.wipe||0)*.09,scrollTrigger:{trigger:w.parentNode,start:'top 84%',once:true}});if(m)gsap.fromTo(m,{scale:1.25},{scale:1,duration:1.6,ease:'out',delay:(+w.dataset.wipe||0)*.09,scrollTrigger:{trigger:w.parentNode,start:'top 84%',once:true}})});
   // 字形窗：進畫面時從小放大，像鏡頭推近
